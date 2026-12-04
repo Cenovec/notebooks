@@ -5,7 +5,7 @@ import pytest
 
 from nbcode import code_of, fixture, load_namespace
 
-NOTEBOOKS = ["ppo_cartpole.ipynb", "dqn_cartpole.ipynb"]
+NOTEBOOKS = ["ppo_cartpole.ipynb", "dqn_cartpole.ipynb", "sac_cartpole.ipynb", "reinforce_cartpole.ipynb", "imitation_cartpole.ipynb"]
 
 # Tolerances (see the README's parity statement): the lab runs MuJoCo 3.14.0 as WebAssembly, these tests MuJoCo 3.14.0
 # natively; the same arithmetic up to the compiler's rounding, amplified by the unstable pole over a few hundred samples.
@@ -23,8 +23,8 @@ def fx():
     return fixture("env.json")
 
 
-def test_both_notebooks_carry_the_same_environment():
-    assert code_of(NOTEBOOKS[0], "env") == code_of(NOTEBOOKS[1], "env")
+def test_every_notebook_carries_the_same_environment():
+    assert all(code_of(nb, "env") == code_of(NOTEBOOKS[0], "env") for nb in NOTEBOOKS[1:])
 
 
 def test_mulberry32_matches_the_labs_generator(ns, fx):
