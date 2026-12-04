@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 export MPLBACKEND=Agg
 python -m pytest -q tests
 mkdir -p out
-for nb in ppo_cartpole dqn_cartpole sac_cartpole reinforce_cartpole imitation_cartpole; do
+for nb in ppo_cartpole dqn_cartpole sac_cartpole reinforce_cartpole imitation_cartpole lstdq_lqr gp_friction ilc_steering thompson_margins safeopt_tuning; do
   python -m papermill "${nb}.ipynb" "out/${nb}.smoke.ipynb" -p SMOKE True -k python3 --no-progress-bar
 done
 echo "all checks passed"
