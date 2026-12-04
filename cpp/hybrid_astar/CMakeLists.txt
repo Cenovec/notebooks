@@ -1,0 +1,12 @@
+add_library(cenovec_hybrid_astar STATIC hybrid_astar.cpp)
+target_include_directories(cenovec_hybrid_astar PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(cenovec_hybrid_astar PRIVATE cenovec_warnings)
+
+add_executable(hybrid_astar_example example.cpp)
+target_link_libraries(hybrid_astar_example PRIVATE cenovec_hybrid_astar cenovec_warnings)
+
+if(CENOVEC_BUILD_TESTS)
+  add_executable(hybrid_astar_tests tests/hybrid_astar_test.cpp)
+  target_link_libraries(hybrid_astar_tests PRIVATE cenovec_hybrid_astar cenovec_test_support cenovec_warnings)
+  gtest_discover_tests(hybrid_astar_tests DISCOVERY_MODE PRE_TEST)
+endif()

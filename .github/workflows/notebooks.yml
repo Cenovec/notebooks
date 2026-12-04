@@ -3,7 +3,13 @@ name: notebooks
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "cpp/**"
+      - ".github/workflows/cpp.yml"
   pull_request:
+    paths-ignore:
+      - "cpp/**"
+      - ".github/workflows/cpp.yml"
 
 jobs:
   check:

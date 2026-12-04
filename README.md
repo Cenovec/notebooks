@@ -4,6 +4,8 @@ Jupyter notebooks that teach the methods of [Cenovec](https://cenovec.com)'s cou
 
 Two groups so far. Five notebooks on the cart-pole, the environment of the Deep RL lab on cenovec.com: the pilot's two (PPO and DQN) and three more (SAC, REINFORCE, and imitation learning with behavior cloning and DAgger). And five notebooks for the unit "Learning on the robot itself" of the Robot learning course, one per lesson, in NumPy alone.
 
+The folder [`cpp/`](cpp/) holds the start of a C++ track: iLQR on the constrained cart-pole and Hybrid A* for the warehouse robot, in C++20 with Eigen, CMake and GoogleTest, held to the site's TypeScript on fixed inputs, with a walkthrough of each ([`cpp/README.md`](cpp/README.md)).
+
 | Notebook | Method | Open |
 | --- | --- | --- |
 | `ppo_cartpole.ipynb` | Proximal policy optimization (PPO) with generalized advantage estimation | [Open in Colab](https://colab.research.google.com/github/cenovec/notebooks/blob/main/ppo_cartpole.ipynb) |
@@ -60,7 +62,7 @@ python -m papermill ppo_cartpole.ipynb out/ppo.ipynb -p SMOKE True
 
 ## Tests and CI
 
-`bash scripts/ci.sh` runs what CI runs (`.github/workflows/notebooks.yml`): the parity tests (`pytest tests`), then each notebook executed end to end with papermill in smoke mode. The tests execute the notebooks' own definition cells (cells tagged `defs`), so what is tested is the code a reader runs, not a copy of it.
+`bash scripts/ci.sh` runs what CI runs (`.github/workflows/notebooks.yml`): the parity tests (`pytest tests`), then each notebook executed end to end with papermill in smoke mode. The tests execute the notebooks' own definition cells (cells tagged `defs`), so what is tested is the code a reader runs, not a copy of it. The C++ has its own workflow (`.github/workflows/cpp.yml`), described in [`cpp/README.md`](cpp/README.md).
 
 ## Parity with the site
 
@@ -183,7 +185,7 @@ Why the runs differ: other random streams, float32 against float64, and PyTorch'
 - Tested here: everything in the parity tables; all ten notebooks executed end to end in smoke mode (locally with papermill, Python 3.12.3, PyTorch 2.15.0 CPU, NumPy 2.5.5, Matplotlib 3.11.2, MuJoCo 3.14.0); the five cart-pole notebooks trained in full on this machine, ten training seeds each (the three newest about 27, 22 and 21 s a run for SAC, REINFORCE and imitation), with the what-to-try tables at three training seeds per row; the five NumPy notebooks executed in full, and the numbers quoted in their text and tables taken from those runs (their seeds are fixed, so a run here gives the same numbers).
 - Not tested: Colab itself (no Colab session was available), so the Colab runtime's Python and library versions, and its run time, are assumptions: the default CPU runtime, with PyTorch, NumPy and Matplotlib preinstalled. The first cell of the cart-pole notebooks pins MuJoCo only; the five NumPy notebooks pin nothing.
 - Not tested in the robot learning notebooks: that their environments say anything about the site's tasks (they are models built for the lessons), and the parity of any random draw other than the bandit notebook's, whose stream is the site's. The parity tests share `tests/nbcode.py`, which imports PyTorch, so running them needs the full `requirements.txt`; the notebooks themselves need NumPy and Matplotlib only.
-- The GitHub Actions workflow has not run yet (the repository has not been pushed); `scripts/ci.sh`, which it calls, passes locally.
+- The GitHub Actions workflow runs `scripts/ci.sh`, which also passes locally.
 
 ## References
 
@@ -209,4 +211,4 @@ The code is written from the equations; no course's homework code was used.
 
 ## License
 
-Apache License 2.0 (`LICENSE`), copyright Cenovec. MuJoCo is also Apache-2.0.
+Apache License 2.0 (`LICENSE`), copyright Cenovec. MuJoCo is also Apache-2.0. The C++'s third-party components are listed in [`cpp/THIRD_PARTY_NOTICES.md`](cpp/THIRD_PARTY_NOTICES.md).
